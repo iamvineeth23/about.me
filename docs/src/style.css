@@ -104,3 +104,25 @@ footer { border-top: 1px solid #cbc7bd; color: #666; padding-block: 2rem; }
 @media (max-width: 720px) { .download-resume { position: static; grid-row: 1; justify-self: start; min-width: 0; } .resume-content { align-items: flex-start; flex-direction: column; } .resume-actions, .resume-content a { margin-left: 0; } }
 @media (max-width: 720px) { .project-cards { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .more-talks { grid-template-columns: 1fr; } }
+
+.blogs-page { padding-block: clamp(1.5rem, 5vw, 3rem) 4rem; }
+.blog-preview { display: block; max-width: 750px; border: 1px solid #cbc7bd; border-radius: 1.5rem; }
+.blog-preview img { display: block; border-radius: 1.5rem 1.5rem 0 0; width: 100%; height: auto; }
+.blog-preview h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 1.25rem 1.25rem .4rem; }
+.blog-preview ol { list-style: none; margin: 0 1.25rem 1.25rem; padding-inline-start: 0; }
+.blog-preview li + li { margin-top: .5rem; }
+
+.chess-analysis { max-width: 750px; margin-inline: auto; padding-block: clamp(1.5rem, 5vw, 3rem) 5rem; }
+.chess-analysis h1 { font-size: clamp(2.3rem, 5.5vw, 4.5rem); line-height: 1.08; white-space: normal; }
+.chess-analysis h2 { font-size: clamp(1.5rem, 3.5vw, 2.5rem); line-height: 1.15; margin-top: 2rem; }
+.chess-analysis figure { margin: 2rem 0; }
+.chess-analysis img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.chess-analysis figcaption { margin-top: .75rem; }
+.chess-analysis table { width: 100%; border-collapse: collapse; }
+.chess-analysis th, .chess-analysis td { padding: .55rem clamp(.15rem, 1vw, .75rem); border-bottom: 1px solid #cbc7bd; text-align: right; }
+.chess-analysis th:first-child { text-align: left; }
+@media (max-width: 480px) { .chess-analysis table { font-size: .75rem; } }
+
+.chess-separator { display: flex; align-items: center; gap: 1rem; max-width: 750px; margin: 2.5rem auto 2rem; color: #77746b; }
+.chess-separator::before, .chess-separator::after { content: ""; flex: 1; border-top: 1px solid #9f9c94; }
+.chess-separator span { flex: none; font-family: "Apple Symbols", "DejaVu Sans", serif; font-size: 2rem; line-height: 1; white-space: nowrap; }

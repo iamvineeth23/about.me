@@ -14,14 +14,17 @@ const element = () => ({
 });
 const panels = ['Watch my talks..', 'My Projects', 'Resume', 'Contact Me'].map((label, index) => ({
   querySelector(selector) { return selector === 'span' ? { textContent: label } : { cloneNode: () => ({}) }; },
+  insertAdjacentHTML() {},
   getBoundingClientRect() { return { top: index * 1000 - scrollY, bottom: (index + 1) * 1000 - scrollY }; },
 }));
 const stage = { prepend(indicator) { this.indicator = indicator; } };
+const nav = { innerHTML: '' };
 const app = {
   querySelector(selector) {
     if (selector === '.placeholder-window:nth-child(3) .placeholder-panel') return { className: '', innerHTML: '', replaceWith() {} };
+    if (selector === 'nav') return nav;
     if (selector === '.placeholder-stage') return stage;
-    return { insertAdjacentHTML() {}, innerHTML: '', href: '', ariaLabel: '' };
+    return { before() {}, insertAdjacentHTML() {}, innerHTML: '', href: '', ariaLabel: '' };
   },
   querySelectorAll(selector) { return selector === '.placeholder-window' ? panels : []; },
 };
@@ -31,6 +34,7 @@ vm.runInNewContext(fs.readFileSync('docs/src/main.js', 'utf8'), {
   window: { addEventListener: (event, callback) => { events[event] = callback; } },
   innerHeight: 1000,
 });
+assert.match(nav.innerHTML, /Projects<\/a><a href="\.\/blogs\.html">Blogs<\/a>/);
 const links = stage.indicator.children;
 const css = fs.readFileSync('docs/src/style.css', 'utf8');
 assert.match(css, /\.panel-indicator \{[^}]*position: sticky/);

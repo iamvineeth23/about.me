@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Initial analysis and impressions — Chess with Jev</title>
+    <link rel="icon" href="../../../favicon.ico?v=3" sizes="any" />
+    <link rel="stylesheet" href="../../../src/style.css" />
+  </head>
+  <body>
+    <header class="site-header"><a class="brand" href="../../../">Vineeth|<span style="font-weight: 400;">Home</span></a><nav aria-label="Primary navigation"><a href="../../../index.html#panel-1">Talks</a><a href="../../../index.html#panel-2">Projects</a><a href="../../../blogs.html">Blogs</a><a href="../../../index.html#panel-3">Resume</a><a href="../../../index.html#panel-4">Contact</a></nav></header>
+    <main>
+      <article class="chess-analysis">
+        <p><a href="../../../chess.html">Chess with Jev</a></p>
+        <h1>Initial analysis and impressions</h1>
+        <figure>
+          <img src="../../../support/banner2.png" width="2052" height="766" alt="" fetchpriority="high" />
+        </figure>
+        <h2>Initial Analysis</h2>
+        <p>With game logging and analysis now implemented, I wanted to take a closer look at how Jev actually makes chess decisions.</p>
+        <p>I ran a small experiment involving ten games against two different types of opponents: Random and Stockfish.</p>
+        <p>The idea was to observe three things:</p>
+        <ul>
+          <li>How good is Jev at chess?</li>
+          <li>Does Jev&#x27;s confidence tell us anything about the quality of its decisions?</li>
+          <li>Do its individual decisions collectively lead towards a winning outcome?</li>
+        </ul>
+        <p>The architecture remains unchanged. Jev receives only the current board position in FEN and all available legal moves with their descriptions. No board images, move history, strategic guidance or Stockfish evaluations are provided to Jev as input.</p>
+        <div class="chess-separator" aria-hidden="true"><span>♞♚♜</span></div>
+        <h2>Experiment results</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Opponent</th><th scope="col">Games</th><th scope="col">Wins</th><th scope="col">Draws</th><th scope="col">Losses</th><th scope="col">Unfinished</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Random</th><td>4</td><td>2</td><td>1</td><td>0</td><td>1</td></tr>
+            <tr><th scope="row">Stockfish</th><td>5</td><td>0</td><td>0</td><td>5</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>For each game, I log Jev&#x27;s confidence in its selected move, the centipawn loss associated with that move, and Stockfish&#x27;s evaluation of the resulting position.</p>
+        <p>Centipawn loss represents how much evaluation is lost by playing the selected move instead of Stockfish&#x27;s preferred move. The lower the centipawn loss, the closer the decision is to what Stockfish considers optimal.</p>
+        <figure>
+          <img src="../../../support/analysis_plots-3x2.jpg" width="4332" height="1822" alt="Plots of Jev’s confidence, centipawn loss, and Stockfish position evaluations." />
+          <figcaption>Top row: Jev vs. Random. Bottom row: Jev vs. Stockfish.</figcaption>
+        </figure>
+        <div class="chess-separator" aria-hidden="true"><span>♞♚♜</span></div>
+        <h2>Confidence vs. decision quality</h2>
+        <p>One of the things I was interested in was whether Jev&#x27;s confidence could indicate the quality of its decisions.</p>
+        <p>The results show a negative correlation between confidence and centipawn loss.</p>
+        <ul>
+          <li>Jev vs. Random: −0.22</li>
+          <li>Jev vs. Stockfish: −0.48</li>
+        </ul>
+        <p>These are Spearman correlation coefficients, calculated after excluding decisions involving forced-mate scores.</p>
+        <p>In other words, higher confidence corresponds to lower centipawn loss in these games. However, the relationship is inconsistent.</p>
+        <p>There are instances where Jev makes good decisions with very low confidence, as well as instances where relatively confident decisions result in significant evaluation losses.</p>
+        <p>Interestingly, the relationship is stronger against Stockfish, despite Jev losing every game against it.</p>
+        <p>This highlights an important distinction: Jev&#x27;s confidence reflects how strongly it prefers a particular option over the provided alternatives. This should not necessarily be interpreted as the probability of that decision being correct.</p>
+        <div class="chess-separator" aria-hidden="true"><span>♞♚♜</span></div>
+        <h2>Confidence throughout a game</h2>
+        <p>Another interesting observation is how similarly Jev&#x27;s confidence evolves regardless of its opponent.</p>
+        <p>In almost every game, Jev starts with a confidence of around 60–70% for its first move. This drops considerably within the first few moves, with confidence generally fluctuating between 5% and 25% throughout much of the remaining game.</p>
+        <p>Against Stockfish, there are few instances where Jev reaches 100% confidence while being in a severely disadvantaged position. This corresponds to the position on the board where there was only one legal move available.</p>
+        <p>I haven&#x27;t investigated this further, but the observation reinforces the distinction between confidence in a decision and the actual quality of the position.</p>
+        <div class="chess-separator" aria-hidden="true"><span>♞♚♜</span></div>
+        <h2>Making good moves vs. winning a game</h2>
+        <p>The Stockfish evaluation plots show a clear difference between the two opponents.</p>
+        <p>Against Random, Jev is able to recover from disadvantaged positions, exploit mistakes and build substantial advantages.</p>
+        <p>Against Stockfish, however, Jev&#x27;s position consistently deteriorates as the game progresses.</p>
+        <p>The most interesting observation came from the unfinished game, which I had to stop after 93 moves.</p>
+        <p>Random was left with only its king, while Jev still had its king and six pawns. Despite having an overwhelming material advantage, Jev repeatedly moved its king rather than advancing its pawns towards promotion.</p>
+        <p>This also gave me the impression that it was almost as if it&#x27;s a Random vs Random game.</p>
+        <figure>
+          <img src="../../../support/gameplay2.png" width="2198" height="1572" alt="ChessWithJev gameplay from the unfinished game against Random." />
+          <figcaption>Jev maintains an overwhelming advantage against Random but struggles to convert it into a victory.</figcaption>
+        </figure>
+        <div class="chess-separator" aria-hidden="true"><span>♞♚♜</span></div>
+        <h2>What do I take away from this experiment?</h2>
+        <p>Despite Jev&#x27;s relatively poor chess performance, there is still a good take away from Jev as a decision model.</p>
+        <p>Jev generally expresses low confidence in its decisions beyond the opening moves. Combined with the observed negative correlation between confidence and centipawn loss, this suggests that Jev is not consistently overconfident when making poor decisions.</p>
+        <p>From a decision-model perspective, this is encouraging. A model that indicates low confidence while making inconsistent decisions is better than the one that makes mistakes with higher confidence.</p>
+        <p>Although, low confidence might reflect difficulty interpreting the FEN representation rather than awareness of its own chess limitations. Or the number of available legal moves may also influence confidence with sever moves appearing equally preferable.</p>
+        <div class="chess-separator" aria-hidden="true"><span>♞♚♜</span></div>
+        <h2>So, what next?</h2>
+        <p>I continue experimenting. The goal is not to make Jev play amazing chess. This is just a fun experiment.</p>
+        <p>Next, I plan to explore whether providing a visual representation of the board, previous moves or additional contextual information would improve its decision-making.</p>
+      </article>
+    </main>
+  </body>
+</html>
