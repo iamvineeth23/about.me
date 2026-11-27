@@ -3,33 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blogs — Vineeth B. Prasanna</title>
-    <link rel="icon" href="./favicon.ico?v=3" sizes="any" />
-    <link rel="stylesheet" href="./src/style.css" />
+    <title>Blogs</title>
+    <script>location.replace('./blogs/' + location.search + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0; url=./blogs/" /></noscript>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="./">Vineeth|<span style="font-weight: 400;">Home</span></a>
-      <nav aria-label="Primary navigation">
-        <a href="./index.html#panel-1">Talks</a>
-        <a href="./index.html#panel-2">Projects</a>
-        <a href="./blogs.html" aria-current="page">Blogs</a>
-        <a href="./index.html#panel-3">Resume</a>
-        <a href="./index.html#panel-4">Contact</a>
-      </nav>
-    </header>
-    <main class="blogs-page">
-      <h1>Blogs</h1>
-      <article class="blog-preview">
-        <a href="./chess.html" aria-label="Exploring AI Decision-Making Through Chess">
-          <img src="./support/banner.png" width="2051" height="767" alt="" />
-        </a>
-        <h2>Chess with Jev</h2>
-        <ol>
-          <li><a href="./chess.html">Exploring AI Decision-Making Through Chess</a></li>
-          <li><a href="./blogs/chess/1/index.html">Initial analysis and impressions</a></li>
-        </ol>
-      </article>
-    </main>
+    <a href="./blogs/">Blogs</a>
   </body>
 </html>

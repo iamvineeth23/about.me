@@ -34,7 +34,7 @@ vm.runInNewContext(fs.readFileSync('docs/src/main.js', 'utf8'), {
   window: { addEventListener: (event, callback) => { events[event] = callback; } },
   innerHeight: 1000,
 });
-assert.match(nav.innerHTML, /Projects<\/a><a href="\.\/blogs\.html">Blogs<\/a>/);
+assert.match(nav.innerHTML, /Projects<\/a><a href="\.\/blogs\/">Blogs<\/a>/);
 const links = stage.indicator.children;
 const css = fs.readFileSync('docs/src/style.css', 'utf8');
 assert.match(css, /\.panel-indicator \{[^}]*position: sticky/);
@@ -47,4 +47,11 @@ for (let index = 1; index < 4; index++) {
   assert.equal(links.filter((link) => link.attributes['aria-current'] === 'step').length, 1);
   assert.equal(links[index].attributes['aria-current'], 'step');
   assert.equal(links[index].href, `#panel-${index + 1}`);
+}
+
+for (const pathname of ['/resume/', '/about.me/resume/index.html']) {
+  vm.runInNewContext(fs.readFileSync('docs/src/main.js', 'utf8'), {
+    document, location: { pathname },
+  });
+  assert.match(app.innerHTML, /src="\.\.\/support\/cv_bg\.PNG"/);
 }
