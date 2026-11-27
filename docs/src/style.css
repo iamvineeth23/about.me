@@ -126,3 +126,5 @@ footer { border-top: 1px solid #cbc7bd; color: #666; padding-block: 2rem; }
 .chess-separator { display: flex; align-items: center; gap: 1rem; max-width: 750px; margin: 2.5rem auto 2rem; color: #77746b; }
 .chess-separator::before, .chess-separator::after { content: ""; flex: 1; border-top: 1px solid #9f9c94; }
 .chess-separator span { flex: none; font-family: "Apple Symbols", "DejaVu Sans", serif; font-size: 2rem; line-height: 1; white-space: nowrap; }
+
+.full-resolution-image { display: block; border-radius: 1rem; cursor: zoom-in; }
