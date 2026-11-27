@@ -7,6 +7,7 @@
 
 body {
   margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 main {
@@ -20,6 +21,10 @@ main {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  #start {
+    display: none;
+  }
+
   .desktop-hint {
     display: block;
     margin: 0.75rem;
@@ -32,6 +37,7 @@ main {
   isolation: isolate;
   display: grid;
   aspect-ratio: 428 / 744;
+  max-height: max(14rem, calc(100svh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
   overflow: hidden;
 }
 
@@ -104,6 +110,13 @@ h1,
   inset: 0;
 }
 
+#preview > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .banner {
   position: absolute;
   inset: auto 0 0;
@@ -152,6 +165,11 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  color: #d6d6d6;
+  cursor: wait;
+}
+
 #start {
   position: absolute;
   inset: auto 0 0;
@@ -176,8 +194,33 @@ button {
   gap: 1px;
 }
 
-#retry {
+#retry,
+#choose,
+#classify,
+#photo-retry {
   width: 100%;
+}
+
+#photo-title,
+summary {
+  padding: 0.65rem;
+}
+
+#photo-frame img {
+  display: block;
+  width: 100%;
+  max-height: min(65svh, 32rem);
+  object-fit: contain;
+}
+
+.feedback {
+  margin: 0;
+  padding: 0.65rem;
+  text-align: center;
+}
+
+.feedback:empty {
+  padding: 0;
 }
 
 :focus-visible {
