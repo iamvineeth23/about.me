@@ -1,0 +1,186 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, sans-serif;
+  background: #101012;
+  color: white;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(100%, 28rem);
+  margin-inline: auto;
+}
+
+[hidden],
+.desktop-hint {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .desktop-hint {
+    display: block;
+    margin: 0.75rem;
+    text-align: center;
+  }
+}
+
+.screen {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  aspect-ratio: 428 / 744;
+  overflow: hidden;
+}
+
+.startup-screen {
+  grid-template-rows: auto 1fr 1fr;
+}
+
+h1,
+.startup-screen p {
+  margin: 0;
+  text-align: center;
+  font-weight: 900;
+}
+
+.startup-screen h1,
+.banner {
+  background: #a9192d;
+  color: #fff;
+  text-shadow: 1px 2px 2px #111;
+}
+
+.startup-screen h1 {
+  padding: 0.25em 0;
+  font-size: clamp(2rem, 10vw, 3.25rem);
+  letter-spacing: 0.03em;
+}
+
+.startup-screen p {
+  padding: 0.25em;
+  background: #f4ece6;
+  color: #86192a;
+  font-size: clamp(0.95rem, 4vw, 1.3rem);
+}
+
+.food {
+  position: relative;
+  overflow: hidden;
+}
+
+.plate {
+  background: radial-gradient(ellipse at 50% 52%, #eee7d8 0 64%, #cec5b6 65% 73%, #593b2b 74%);
+}
+
+.hotdog::before {
+  content: "";
+  position: absolute;
+  inset: 39% 9% 38%;
+  border-radius: 45%;
+  background: linear-gradient(#dfb172 0 22%, #ad4331 24% 72%, #f0c686 75% 89%, #ad6739);
+  box-shadow: 0 8px 16px #50302369;
+  transform: rotate(22deg);
+}
+
+.pizza::before {
+  content: "";
+  position: absolute;
+  inset: 12% 16% 8%;
+  border-radius: 45% 45% 20% 20%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background:
+    radial-gradient(circle at 30% 27%, #a23024 0 8%, transparent 9%),
+    radial-gradient(circle at 62% 37%, #a23024 0 10%, transparent 11%),
+    radial-gradient(circle at 48% 62%, #a23024 0 8%, transparent 9%),
+    linear-gradient(#b97738 0 13%, #efb74d 14%, #f7dc85 80%);
+  transform: rotate(-8deg);
+}
+
+.result-screen > .food {
+  position: absolute;
+  inset: 0;
+}
+
+.banner {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 0.35em 0;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+}
+
+.banner h1 {
+  font-size: 1em;
+}
+
+#badge {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  transform: translate(-50%, -88%);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 2.65em;
+  aspect-ratio: 1;
+  border: 2px solid #e9eddd;
+  border-radius: 50%;
+  background: inherit;
+  line-height: 1;
+}
+
+[data-verdict="hotdog"] .banner {
+  inset: 0 0 auto;
+  background: #428b37;
+}
+
+[data-verdict="hotdog"] #badge {
+  inset-block: auto 0;
+  transform: translate(-50%, 88%);
+}
+
+button {
+  min-height: 44px;
+  padding: 0.65rem;
+  border: 0;
+  background: #222;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#start {
+  position: absolute;
+  inset: auto 0 0;
+  background: #111c;
+  font-size: clamp(1rem, 4.5vw, 1.35rem);
+}
+
+#start::before {
+  content: "";
+  display: block;
+  width: 1.75em;
+  aspect-ratio: 1;
+  margin: 0 auto 0.25em;
+  border: 2px solid #51171b;
+  border-radius: 50%;
+  background: #b0192d;
+}
+
+.actions:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+}
+
+#retry {
+  width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}

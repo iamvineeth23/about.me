@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Not Hotdog</title>
+    <link rel="stylesheet" href="../src/nothotdog.css">
+    <script src="../src/nothotdog.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section id="startup" aria-labelledby="title">
+        <div class="screen startup-screen">
+          <header>
+            <h1 id="title">SEEFOOD</h1>
+            <p>“The Shazam for Food”</p>
+          </header>
+          <div class="food plate hotdog" aria-hidden="true"></div>
+          <div class="food plate pizza" aria-hidden="true"></div>
+          <button id="start" type="button" aria-expanded="false" aria-controls="examples">Touch to SEEFOOD</button>
+        </div>
+        <div id="examples" class="actions" hidden>
+          <button type="button" data-result="hotdog">Try a hot dog</button>
+          <button type="button" data-result="not-hotdog">Try a pizza</button>
+        </div>
+        <p class="desktop-hint">Open this page on your phone to take a picture.</p>
+      </section>
+
+      <section id="result" aria-labelledby="verdict" hidden>
+        <div class="screen result-screen">
+          <div id="preview" class="food plate" role="img"></div>
+          <header class="banner">
+            <h1 id="verdict" tabindex="-1"></h1>
+            <span id="badge" aria-hidden="true"></span>
+          </header>
+        </div>
+        <button id="retry" type="button">Try Again</button>
+      </section>
+    </main>
+  </body>
+</html>
