@@ -1,135 +1,234 @@
 const startup = document.querySelector('#startup');
+const evaluating = document.querySelector('#evaluating');
+const result = document.querySelector('#result');
+
 const start = document.querySelector('#start');
 const choose = document.querySelector('#choose');
 const camera = document.querySelector('#camera');
 const picker = document.querySelector('#picker');
-const photoPreview = document.querySelector('#photo-preview');
-const photoTitle = document.querySelector('#photo-title');
-const photoFrame = document.querySelector('#photo-frame');
-const photoStatus = document.querySelector('#photo-status');
-const classify = document.querySelector('#classify');
-const classificationStatus = document.querySelector('#classification-status');
-const examples = document.querySelector('#examples');
-const result = document.querySelector('#result');
-const verdict = document.querySelector('#verdict');
+const status = document.querySelector('#status');
 
-const preview = document.querySelector('#preview');
-const badge = document.querySelector('#badge');
+const evaluatingPhoto = document.querySelector('#evaluating-photo');
+const evaluatingText = document.querySelector('#evaluating-text');
+const evaluatingDetail = document.querySelector('#evaluating-detail');
+const evaluatingRetry = document.querySelector('#evaluating-retry');
+const cancel = document.querySelector('#cancel');
+
+const resultPhoto = document.querySelector('#result-photo');
+const verdict = document.querySelector('#verdict');
+const retry = document.querySelector('#retry');
+const examples = document.querySelector('#examples');
 
 const outcomes = {
-  hotdog: { food: 'hotdog', label: 'Hotdog', symbol: '✓', description: 'Illustration of a hot dog' },
-  'not-hotdog': { food: 'pizza', label: 'Not hotdog', symbol: '×', description: 'Illustration of a pizza slice' },
+  hotdog: { label: 'Hotdog', food: 'hotdog' },
+  'not-hotdog': { label: 'Not hotdog', food: 'pizza' },
 };
 
+const MIN_EVALUATING_MS = 1200;
+const screens = { startup, evaluating, result };
+
+let session = 0;
 let photoUrl;
+let sourceImage;
+
+function loadImage(url, alt) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.alt = alt;
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error('Could not open image'));
+    image.src = url;
+  });
+}
+
+function setScreen(name) {
+  for (const [key, screen] of Object.entries(screens)) {
+    screen.hidden = key !== name;
+  }
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function releasePhoto() {
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = undefined;
+}
+
+function resetEvaluating() {
+  evaluating.dataset.state = 'loading';
+  evaluatingText.textContent = 'Evaluating...';
+  evaluatingDetail.hidden = true;
+  evaluatingRetry.hidden = true;
+  cancel.textContent = 'Cancel';
+}
+
+function sampleArt(kind) {
+  if (kind === 'hotdog') {
+    const template = document.querySelector('#sample-hotdog');
+    return template ? template.content.firstElementChild.cloneNode(true) : null;
+  }
+
+  const source = document.querySelector(`.food-art--${kind} svg`);
+  if (!source) return null;
+
+  const svg = source.cloneNode(true);
+  const suffix = `sample-${kind}`;
+
+  for (const node of svg.querySelectorAll('[id]')) {
+    node.id = `${node.id}-${suffix}`;
+  }
+
+  for (const node of svg.querySelectorAll('*')) {
+    for (const attribute of [...node.attributes]) {
+      if (attribute.value.includes('url(#')) {
+        attribute.value = attribute.value.replace(
+          /url\(#([^)]+)\)/g,
+          (match, id) => `url(#${id}-${suffix})`,
+        );
+      }
+    }
+  }
+
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  return svg;
+}
 
 function showResult(choice, image) {
   const outcome = outcomes[choice];
   result.dataset.verdict = choice;
   verdict.textContent = outcome.label;
-  badge.textContent = outcome.symbol;
-  preview.className = 'food';
-  preview.removeAttribute('role');
-  preview.removeAttribute('aria-label');
+  resultPhoto.className = 'photo';
+  resultPhoto.replaceChildren(image ?? sampleArt(outcome.food));
 
-  if (image) {
-    preview.replaceChildren(image);
-  } else {
-    preview.classList.add('plate', outcome.food);
-    preview.setAttribute('role', 'img');
-    preview.setAttribute('aria-label', outcome.description);
-  }
-
-  startup.hidden = true;
-  photoPreview.hidden = true;
-  result.hidden = false;
-  verdict.focus();
+  setScreen('result');
+  verdict.focus({ preventScroll: true });
 }
 
-function clearPhoto() {
-  photoFrame.replaceChildren();
-  preview.replaceChildren();
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = undefined;
-  classificationStatus.textContent = '';
-  photoStatus.textContent = '';
+function showEvaluationError() {
+  evaluating.dataset.state = 'error';
+  evaluatingText.textContent = 'Could not classify';
+  evaluatingDetail.hidden = false;
+  evaluatingRetry.hidden = false;
+  cancel.textContent = 'Choose another';
+  evaluatingRetry.focus({ preventScroll: true });
 }
 
-function restart() {
-  clearPhoto();
-  photoPreview.hidden = true;
-  result.hidden = true;
-  startup.hidden = false;
-  choose.focus();
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-start.addEventListener('click', () => camera.click());
-choose.addEventListener('click', () => picker.click());
-
-for (const input of [camera, picker]) {
-  input.addEventListener('change', async () => {
-    const [file] = input.files;
-    input.value = '';
-    if (!file) return;
-
-    photoStatus.textContent = 'Opening photo…';
-    if (photoUrl) URL.revokeObjectURL(photoUrl);
-    const url = URL.createObjectURL(file);
-    photoUrl = url;
-    const image = new Image();
-    image.alt = 'Selected photo';
-    image.src = url;
-
-    try {
-      await image.decode();
-    } catch {
-      if (photoUrl !== url) return;
-      URL.revokeObjectURL(url);
-      photoUrl = undefined;
-      photoStatus.textContent = 'Could not open this photo. Try another image, such as a JPEG or PNG.';
-      return;
-    }
-
-    if (photoUrl !== url) return;
-    photoStatus.textContent = '';
-    photoFrame.replaceChildren(image);
-    classify.disabled = false;
-    classificationStatus.textContent = '';
-    startup.hidden = true;
-    photoPreview.hidden = false;
-    photoTitle.focus();
-  });
+async function waitForMinimum(startedAt) {
+  const remaining = MIN_EVALUATING_MS - (performance.now() - startedAt);
+  if (remaining > 0) await wait(remaining);
 }
 
-classify.addEventListener('click', async () => {
-  const image = photoFrame.firstElementChild;
-  classify.disabled = true;
-  classificationStatus.textContent = 'Classifying photo… The first run may take a moment to download the model.';
+async function runEvaluation(sessionId) {
+  resetEvaluating();
+  setScreen('evaluating');
+  scrollToTop();
+
+  const startedAt = performance.now();
 
   try {
     const { classifyPhoto } = await import('./nothotdog-classifier.js');
-    if (photoFrame.firstElementChild !== image) return;
-    const isHotdog = await classifyPhoto(image);
-    if (photoFrame.firstElementChild === image) {
-      classificationStatus.textContent = '';
-      showResult(isHotdog ? 'hotdog' : 'not-hotdog', image);
-    }
+    const isHotdog = await classifyPhoto(sourceImage);
+    await waitForMinimum(startedAt);
+    if (sessionId !== session) return;
+    showResult(isHotdog ? 'hotdog' : 'not-hotdog', resultPhoto.firstElementChild);
   } catch {
-    if (photoFrame.firstElementChild === image) {
-      classificationStatus.textContent = 'Could not classify this photo. Check your connection and select Classify photo to retry.';
-    }
-  } finally {
-    if (photoFrame.firstElementChild === image) classify.disabled = false;
+    await waitForMinimum(startedAt);
+    if (sessionId !== session) return;
+    showEvaluationError();
   }
+}
+
+async function openPhoto(file) {
+  const sessionId = ++session;
+  status.textContent = 'Opening photo…';
+
+  const url = URL.createObjectURL(file);
+
+  try {
+    const [image, evaluatingImage, resultImage] = await Promise.all([
+      loadImage(url, 'Photo you selected'),
+      loadImage(url, ''),
+      loadImage(url, 'Photo you selected'),
+    ]);
+
+    if (sessionId !== session) {
+      URL.revokeObjectURL(url);
+      return;
+    }
+
+    releasePhoto();
+    photoUrl = url;
+    sourceImage = image;
+    status.textContent = '';
+    resultPhoto.className = 'photo';
+    evaluatingPhoto.replaceChildren(evaluatingImage);
+    resultPhoto.replaceChildren(resultImage);
+    runEvaluation(sessionId);
+  } catch {
+    URL.revokeObjectURL(url);
+    if (sessionId === session) {
+      status.textContent = 'Could not open this photo. Try another image, such as a JPEG or PNG.';
+    }
+  }
+}
+
+function restart() {
+  session++;
+  sourceImage = undefined;
+  releasePhoto();
+  evaluatingPhoto.replaceChildren();
+  resultPhoto.replaceChildren();
+  resultPhoto.className = 'photo';
+  result.removeAttribute('data-verdict');
+  verdict.textContent = '';
+  status.textContent = '';
+  resetEvaluating();
+  setScreen('startup');
+  scrollToTop();
+  start.focus({ preventScroll: true });
+}
+
+start.addEventListener('click', () => {
+  const usePicker = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  (usePicker ? picker : camera).click();
 });
 
-document.querySelector('#photo-retry').addEventListener('click', restart);
+choose.addEventListener('click', () => picker.click());
 
-for (const button of examples.querySelectorAll('[data-result]')) {
-  button.addEventListener('click', () => {
-    clearPhoto();
-    showResult(button.dataset.result);
+for (const input of [camera, picker]) {
+  input.addEventListener('change', () => {
+    const [file] = input.files;
+    input.value = '';
+    if (file) openPhoto(file);
   });
 }
 
-document.querySelector('#retry').addEventListener('click', restart);
+cancel.addEventListener('click', restart);
+retry.addEventListener('click', restart);
+
+evaluatingRetry.addEventListener('click', () => {
+  if (!sourceImage) {
+    restart();
+    return;
+  }
+  runEvaluation(session);
+});
+
+for (const button of examples.querySelectorAll('[data-result]')) {
+  button.addEventListener('click', () => {
+    session++;
+    sourceImage = undefined;
+    releasePhoto();
+    evaluatingPhoto.replaceChildren();
+    resultPhoto.replaceChildren();
+    resetEvaluating();
+    showResult(button.dataset.result, null);
+  });
+}
