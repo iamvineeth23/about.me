@@ -12,7 +12,9 @@ const element = () => ({
   setAttribute(name, value) { this.attributes[name] = value; },
   removeAttribute(name) { delete this.attributes[name]; },
 });
-const panels = ['Watch my talks..', 'My Projects', 'Resume', 'Contact Me'].map((label, index) => ({
+const panelIds = ['panel-1', 'blog', 'panel-2', 'panel-3', 'panel-4'];
+const panels = ['My Talks..', 'Blog', 'Projects', 'Resume', 'Contact'].map((label, index) => ({
+  id: panelIds[index],
   querySelector(selector) { return selector === 'span' ? { textContent: label } : { cloneNode: () => ({}) }; },
   insertAdjacentHTML() {},
   getBoundingClientRect() { return { top: index * 1000 - scrollY, bottom: (index + 1) * 1000 - scrollY }; },
@@ -34,19 +36,19 @@ vm.runInNewContext(fs.readFileSync('docs/src/main.js', 'utf8'), {
   window: { addEventListener: (event, callback) => { events[event] = callback; } },
   innerHeight: 1000,
 });
-assert.match(nav.innerHTML, /Projects<\/a><a href="\.\/blogs\/">Blogs<\/a>/);
+assert.match(nav.innerHTML, /Talks<\/a><a href="#blog">Blog<\/a><a href="#panel-2">Projects<\/a>/);
 const links = stage.indicator.children;
 const css = fs.readFileSync('docs/src/style.css', 'utf8');
 assert.match(css, /\.panel-indicator \{[^}]*position: sticky/);
 assert.match(css, /body \{[^}]*overflow-x: clip/);
-assert.equal(links.length, 4);
+assert.deepEqual(links.map((link) => link.href), panelIds.map((id) => `#${id}`));
+assert.equal(links[1].attributes['aria-label'], 'Blog');
 assert.equal(links[0].attributes['aria-current'], 'step');
-for (let index = 1; index < 4; index++) {
+for (let index = 1; index < panels.length; index++) {
   scrollY = index * 1000;
   events.scroll();
   assert.equal(links.filter((link) => link.attributes['aria-current'] === 'step').length, 1);
   assert.equal(links[index].attributes['aria-current'], 'step');
-  assert.equal(links[index].href, `#panel-${index + 1}`);
 }
 
 for (const pathname of ['/resume/', '/about.me/resume/index.html']) {

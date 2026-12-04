@@ -38,6 +38,8 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-of
 .talk-cards a:hover, .talk-cards a:focus-visible { border-color: currentColor; }
 .talk-cards span { line-height: 1.5; }
 .talk-cards svg { fill: currentColor; height: 2rem; position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%); width: 2rem; }
+#blog .talk-cards a { grid-template-columns: clamp(4rem, 18vw, 8rem) minmax(0, 1fr); align-items: center; padding: 1rem; }
+#blog .talk-cards img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .5rem; }
 .more-talks { align-items: center; border: 1px solid #cbc7bd; border-radius: 1rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr) 12rem; padding: 1.5rem; }
 .more-talks ul { margin-top: 1rem; }
 .more-talks small { color: #666; }

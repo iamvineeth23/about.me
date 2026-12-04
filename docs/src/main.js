@@ -23,7 +23,7 @@ if (isResume) {
 }
 
 if (!isResume) {
-  app.querySelector('.hero').insertAdjacentHTML('afterend', '<div class="placeholder-stage"><section class="placeholder-window"><div class="placeholder-panel placeholder-panel-talks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m10 8 6 4-6 4Z" /></svg><div><span>My Talks..</span><small>Ideas worth sharing</small></div></div></section><section class="placeholder-window"><div class="placeholder-panel placeholder-panel-talks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" /></svg><div><span>Projects</span><small>Things I&#39;m building..</small></div></div></section><section class="placeholder-window"><div class="placeholder-panel placeholder-panel-talks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM15 3v4h4M9 12h6M9 16h6" /></svg><div><span>Resume</span><small>Experience, expertise &amp; impact.</small></div></div><div class="resume-content"><p>Automotive cybersecurity leadership across security technologies, vehicle platforms and the full development lifecycle.</p><div class="resume-actions"><a href="./resume/">View Resume</a><a href="./support/09.2026_VPR.pdf" download>Download Resume</a></div></div></section><section class="placeholder-window"><div class="placeholder-panel placeholder-panel-talks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6" /></svg><div><span>Contact</span><small>Have something interesting to discuss?</small></div></div><div class="contact-content"><a href="mailto:vineeth@bharadwaj.de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6" /></svg><span>vineeth@bharadwaj.de</span></a><a href="https://x.com/vin_bharadwaj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22H17l-4.9-6.4L6.5 22H3.4l7.3-8.3L3 2h6.4l4.4 5.8L18.9 2Zm-1.1 18h1.7L8.4 3.9H6.6L17.8 20Z" /></svg><span>vin_bharadwaj</span></a><a href="https://github.com/iamvineeth23" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.4-1.1.7-1.3-2.3-.3-4.7-1.1-4.7-5A3.9 3.9 0 0 1 6.7 8c-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8a3.9 3.9 0 0 1 1.1 2.7c0 3.9-2.4 4.7-4.7 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" /></svg><span>iamvineeth23</span></a></div></section></div>');
+  app.querySelector('.hero').insertAdjacentHTML('afterend', '<div class="placeholder-stage"><section id="panel-1" class="placeholder-window"><div class="placeholder-panel placeholder-panel-talks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m10 8 6 4-6 4Z" /></svg><div><span>My Talks..</span><small>Ideas worth sharing</small></div></div></section><section id="panel-2" class="placeholder-window"><div class="placeholder-panel placeholder-panel-talks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" /></svg><div><span>Projects</span><small>Things I&#39;m building..</small></div></div></section><section id="panel-3" class="placeholder-window"><div class="placeholder-panel placeholder-panel-talks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM15 3v4h4M9 12h6M9 16h6" /></svg><div><span>Resume</span><small>Experience, expertise &amp; impact.</small></div></div><div class="resume-content"><p>Automotive cybersecurity leadership across security technologies, vehicle platforms and the full development lifecycle.</p><div class="resume-actions"><a href="./resume/">View Resume</a><a href="./support/09.2026_VPR.pdf" download>Download Resume</a></div></div></section><section id="panel-4" class="placeholder-window"><div class="placeholder-panel placeholder-panel-talks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6" /></svg><div><span>Contact</span><small>Have something interesting to discuss?</small></div></div><div class="contact-content"><a href="mailto:vineeth@bharadwaj.de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6" /></svg><span>vineeth@bharadwaj.de</span></a><a href="https://x.com/vin_bharadwaj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22H17l-4.9-6.4L6.5 22H3.4l7.3-8.3L3 2h6.4l4.4 5.8L18.9 2Zm-1.1 18h1.7L8.4 3.9H6.6L17.8 20Z" /></svg><span>vin_bharadwaj</span></a><a href="https://github.com/iamvineeth23" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.4-1.1.7-1.3-2.3-.3-4.7-1.1-4.7-5A3.9 3.9 0 0 1 6.7 8c-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8a3.9 3.9 0 0 1 1.1 2.7c0 3.9-2.4 4.7-4.7 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" /></svg><span>iamvineeth23</span></a></div></section></div>');
   app.querySelectorAll('main > .section, footer').forEach((element) => element.remove());
   const contactContent = app.querySelector('.contact-content');
   const contactCard = document.createElement('article');
@@ -40,18 +40,35 @@ if (!isResume) {
       </ul></div>
       <small>Talk not recorded. Contact for slides.</small>
     </article>`);
-  app.querySelectorAll('.placeholder-window')[1].insertAdjacentHTML('beforeend', `
+  app.querySelector('.placeholder-window').insertAdjacentHTML('afterend', `
+    <section id="blog" class="placeholder-window" aria-labelledby="blog-title">
+      <div class="placeholder-panel placeholder-panel-talks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2 2 2 0 0 1 2-2h6v13h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4zM12 7v13" /></svg>
+        <span id="blog-title">Blog</span>
+      </div>
+      <div class="talk-cards">
+        <h3>Recent articles</h3>
+        <a href="./blogs/chess/1/">
+          <img src="./support/banner2.png" width="2052" height="766" loading="lazy" alt="" />
+          <div><strong>Chess with Jev</strong><br /><span>Initial analysis and impressions</span></div>
+        </a>
+        <a href="./blogs/seefood/">
+          <img src="./support/siliconvalley.webp" width="1620" height="1080" loading="lazy" alt="" />
+          <div><strong>SeeFood</strong><br /><span>Building SeeFood</span></div>
+        </a>
+      </div>
+    </section>`);
+  app.querySelector('#panel-2').insertAdjacentHTML('beforeend', `
     <div class="project-cards">
       <article class="project-card"><div class="project-tags"><span>AI</span><span>Open source</span><span>Visualization</span></div><h3>AimViewer</h3><p>Visualizing LLM architecture, weights, activations and runtime flow to make models easier to inspect and understand.</p><span class="project-action">Private repo for now. Contact for access.</span></article>
       <article class="project-card"><div class="project-tags"><span>Chess</span><span>AI</span><span>Experimental</span></div><h3>ChessWithJev</h3><p>Experimental implementation of playing Chess with Jev</p><div class="project-action project-links"><a href="https://github.com/iamvineeth23/ChessWithJev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.4-1.1.7-1.3-2.3-.3-4.7-1.1-4.7-5A3.9 3.9 0 0 1 6.7 8c-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8a3.9 3.9 0 0 1 1.1 2.7c0 3.9-2.4 4.7-4.7 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" /></svg>GitHub</a><a href="./chess/">Read blog</a></div></article>
     </div>`);
-  app.querySelector('nav').innerHTML = '<a href="#panel-1">Talks</a><a href="#panel-2">Projects</a><a href="./blogs/">Blogs</a><a href="#panel-3">Resume</a><a href="#panel-4">Contact</a>';
+  app.querySelector('nav').innerHTML = '<a href="#panel-1">Talks</a><a href="#blog">Blog</a><a href="#panel-2">Projects</a><a href="#panel-3">Resume</a><a href="#panel-4">Contact</a>';
   const windows = [...app.querySelectorAll('.placeholder-window')];
   const indicator = document.createElement('nav');
   indicator.className = 'panel-indicator';
   indicator.setAttribute('aria-label', 'Panel navigation');
-  const links = windows.map((panel, index) => {
-    panel.id = `panel-${index + 1}`;
+  const links = windows.map((panel) => {
     const link = document.createElement('a');
     link.href = `#${panel.id}`;
     link.setAttribute('aria-label', panel.querySelector('span').textContent);
