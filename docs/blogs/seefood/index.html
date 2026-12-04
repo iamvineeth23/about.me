@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building SeeFood</title>
+    <link rel="icon" href="../../favicon.ico?v=3" sizes="any" />
+    <link rel="stylesheet" href="../../src/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../">Vineeth|<span style="font-weight: 400;">Home</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="../../#panel-1">Talks</a>
+        <a href="../../#panel-2">Projects</a>
+        <a href="../">Blogs</a>
+        <a href="../../#panel-3">Resume</a>
+        <a href="../../#panel-4">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <article class="chess-analysis">
+        <h1>SeeFood</h1>
+        <p><em>A browser-only take on the hot dog app from Silicon Valley.</em></p>
+        <figure>
+          <a href="../../support/siliconvalley.webp" aria-label="Open the Silicon Valley banner at full resolution">
+            <img class="seefood-banner" src="../../support/siliconvalley.webp" width="1620" height="1080" alt="Silicon Valley banner" />
+          </a>
+          <figcaption class="banner-actions">
+            <a class="banner-repo-link" href="../../random/seefood/">Try SeeFood</a>
+            <a class="banner-repo-link" href="https://github.com/iamvineeth23/about.me/tree/main/docs/random/seefood"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.4-1.1.7-1.3-2.3-.3-4.7-1.1-4.7-5A3.9 3.9 0 0 1 6.7 8c-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8a3.9 3.9 0 0 1 1.1 2.7c0 3.9-2.4 4.7-4.7 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" /></svg><span>GitHub: SeeFood</span></a>
+          </figcaption>
+        </figure>
+        <p>SeeFood is the app from the TV series <em>Silicon Valley</em>. This is a web version of that joke. Take a photo or choose one you already have, and the app gives you one of two answers, <strong>Hotdog</strong> or <strong>Not Hotdog</strong>.</p>
+        <p>Watch the iconic scene from the show below:</p>
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/tWwCK95X6go"
+          title="SeeFood hot dog scene from Silicon Valley"
+          width="560"
+          height="315"
+          style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0;"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+        <div class="chess-separator" aria-hidden="true"><span>🌭🌭🌭</span></div>
+        <h2>From photo to verdict</h2>
+        <figure class="seefood-flow">
+          <ol>
+            <li>Photo</li>
+            <li>MobileNet in the browser</li>
+            <li><strong>Hotdog</strong> or <strong>Not Hotdog</strong></li>
+          </ol>
+        </figure>
+        <p>SeeFood is a static page hosted on GitHub Pages. The HTML and CSS define the start, evaluation, and result screens. JavaScript opens the camera or file picker, previews the selected photo, and passes it to a separate classifier module. The “Evaluating…” screen stays visible for at least 1.2 seconds, giving you time to register it before the verdict appears, even when the model finishes quickly.</p>
+        <p>The first time you try a photo, the browser loads TensorFlow.js and a pretrained MobileNet V2 model. I used the model as-is, with its 1,000 ImageNet classes and no custom training. The joke is in the rule SeeFood wraps around it.</p>
+        <p>The classifier shows <strong>Hotdog</strong> if <code>hotdog</code> appears among the model’s top five predictions with a score of at least 20%. That threshold is deliberately low. A general-purpose model can rank other labels above <code>hotdog</code> even in a photo of a real hot dog, so SeeFood accepts more false positives to catch more real hot dogs.</p>
+        <p>If the original photo has no <code>hotdog</code> prediction among the top five with a score of at least 20%, the classifier takes a centered square as wide as the photo’s shorter side, resizes it to 224 × 224 pixels, and applies the same rule again. If the photo is already square, the second pass keeps the entire frame and only resizes it. If neither pass meets the rule, the app shows <strong>Not Hotdog</strong>.</p>
+        <div class="chess-separator" aria-hidden="true"><span>🌭🌭🌭</span></div>
+        <h2>Your photo stays on your device</h2>
+        <p>The browser downloads the model and runs both the model and the decision logic on your device. SeeFood never uploads or saves your images. It uses a temporary browser URL to preview the current photo and releases it when you start over or replace the photo.</p>
+      </article>
+    </main>
+  </body>
+</html>

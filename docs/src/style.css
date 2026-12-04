@@ -107,6 +107,7 @@ footer { border-top: 1px solid #cbc7bd; color: #666; padding-block: 2rem; }
 
 .blogs-page { padding-block: clamp(1.5rem, 5vw, 3rem) 4rem; }
 .blog-preview { display: block; max-width: 750px; border: 1px solid #cbc7bd; border-radius: 1.5rem; }
+.blog-preview + .blog-preview { margin-top: 1.25rem; }
 .blog-preview img { display: block; border-radius: 1.5rem 1.5rem 0 0; width: 100%; height: auto; }
 .blog-preview h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 1.25rem 1.25rem .4rem; }
 .blog-preview ol { list-style: none; margin: 0 1.25rem 1.25rem; padding-inline-start: 0; }
@@ -117,7 +118,36 @@ footer { border-top: 1px solid #cbc7bd; color: #666; padding-block: 2rem; }
 .chess-analysis h2 { font-size: clamp(1.5rem, 3.5vw, 2.5rem); line-height: 1.15; margin-top: 2rem; }
 .chess-analysis figure { margin: 2rem 0; }
 .chess-analysis img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.blog-preview .seefood-banner, .chess-analysis .seefood-banner {
+  aspect-ratio: 2051 / 767;
+  object-fit: cover;
+  object-position: center 37%;
+}
 .chess-analysis figcaption { margin-top: .75rem; }
+.chess-analysis .seefood-flow {
+  max-width: 28rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.seefood-flow ol { list-style: none; padding: 0; }
+.seefood-flow li {
+  position: relative;
+  padding: .55rem .75rem;
+  border: 1px solid #cbc7bd;
+  border-radius: .75rem;
+}
+.seefood-flow li + li { margin-top: 1.5rem; }
+.seefood-flow li + li::before {
+  content: "↓" / "";
+  position: absolute;
+  bottom: 100%;
+  inset-inline: 0;
+  line-height: 1.5rem;
+}
+.banner-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.article-image .banner-repo-link, .banner-actions .banner-repo-link { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid currentColor; border-radius: 99rem; padding: .6rem 1rem; font-weight: 700; text-decoration: none; }
+.article-image .banner-repo-link:hover, .article-image .banner-repo-link:focus-visible,
+.banner-actions .banner-repo-link:hover, .banner-actions .banner-repo-link:focus-visible { background: #121212; color: #f5f3ef; }
 .chess-analysis table { width: 100%; border-collapse: collapse; }
 .chess-analysis th, .chess-analysis td { padding: .55rem clamp(.15rem, 1vw, .75rem); border-bottom: 1px solid #cbc7bd; text-align: right; }
 .chess-analysis th:first-child { text-align: left; }

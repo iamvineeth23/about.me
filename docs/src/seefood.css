@@ -195,6 +195,33 @@ button:disabled {
   outline-offset: -0.5rem;
 }
 
+.startup-info {
+  position: absolute;
+  top: 88%;
+  right: 12%;
+  z-index: 6;
+  transform: translate(50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+}
+
+.startup-info span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #171316d9;
+  font-weight: 700;
+  line-height: 1;
+}
+
 /* Controls below the phone screen ------------------------------------- */
 
 .controls {
