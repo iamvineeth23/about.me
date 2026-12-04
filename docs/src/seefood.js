@@ -100,7 +100,7 @@ async function runEvaluation(sessionId) {
   const startedAt = performance.now();
 
   try {
-    const { classifyPhoto } = await import('./nothotdog-classifier.js');
+    const { classifyPhoto } = await import('./seefood-classifier.js');
     const isHotdog = await classifyPhoto(sourceImage);
     await waitForMinimum(startedAt);
     if (sessionId !== session) return;
