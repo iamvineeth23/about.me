@@ -181,13 +181,6 @@
           <p class="desktop-hint">On a phone, tap the screen to use your camera. Or choose a photo to try it here.</p>
           <button id="choose" type="button">Choose from library</button>
           <p id="status" class="feedback" role="status"></p>
-          <details>
-            <summary>Try a sample</summary>
-            <div id="examples" class="actions">
-              <button type="button" data-result="hotdog">Try a hot dog</button>
-              <button type="button" data-result="not-hotdog">Try a pizza</button>
-            </div>
-          </details>
         </div>
 
         <input id="camera" type="file" accept="image/*" capture="environment" hidden>
@@ -248,54 +241,5 @@
       </section>
     </main>
 
-    <template id="sample-hotdog">
-      <svg viewBox="0 0 430 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="sh-bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2c2724"/>
-            <stop offset="1" stop-color="#141110"/>
-          </linearGradient>
-          <radialGradient id="sh-plate" cx="50%" cy="42%" r="62%">
-            <stop offset="0" stop-color="#fbf7ee"/>
-            <stop offset=".68" stop-color="#e9e1d3"/>
-            <stop offset="1" stop-color="#c8beac"/>
-          </radialGradient>
-          <linearGradient id="sh-bun" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f3ce8d"/>
-            <stop offset=".55" stop-color="#dfa65c"/>
-            <stop offset="1" stop-color="#b7793b"/>
-          </linearGradient>
-          <linearGradient id="sh-bun-front" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f8dca6"/>
-            <stop offset="1" stop-color="#d99a50"/>
-          </linearGradient>
-          <linearGradient id="sh-sausage" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#cf6349"/>
-            <stop offset=".42" stop-color="#a93424"/>
-            <stop offset="1" stop-color="#791d14"/>
-          </linearGradient>
-          <filter id="sh-shadow" x="-20%" y="-50%" width="140%" height="200%">
-            <feGaussianBlur stdDeviation="4"/>
-          </filter>
-        </defs>
-        <rect width="430" height="760" fill="url(#sh-bg)"/>
-        <circle cx="215" cy="386" r="198" fill="#000" opacity=".35" filter="url(#sh-shadow)"/>
-        <circle cx="215" cy="380" r="196" fill="url(#sh-plate)"/>
-        <circle cx="215" cy="380" r="196" fill="none" stroke="#d3c8b6" stroke-width="3"/>
-        <circle cx="215" cy="380" r="160" fill="none" stroke="#d3c8b6" stroke-width="2" opacity=".6"/>
-        <g transform="translate(215 380) rotate(90) translate(-215 -108) rotate(-7 215 108)">
-          <path d="M82 104c-20-10-26-28-4-34 6 8 4 17 14 22Z" fill="#4e7d34"/>
-          <path d="M348 104c20-10 26-28 4-34-6 8-4 17-14 22Z" fill="#5d8f3f"/>
-          <ellipse cx="215" cy="132" rx="136" ry="14" fill="#4a2b18" opacity=".35"/>
-          <rect x="78" y="64" width="274" height="72" rx="31" fill="url(#sh-bun)"/>
-          <rect x="58" y="80" width="314" height="36" rx="18" fill="url(#sh-sausage)"/>
-          <path d="M74 88h282" stroke="#f19a82" stroke-width="4" stroke-linecap="round" opacity=".4"/>
-          <path d="M78 104Q78 142 116 142H314Q352 142 352 104Q330 118 300 118H130Q100 118 78 104Z" fill="url(#sh-bun-front)"/>
-          <path d="M100 116c8 12 22 18 38 18" fill="none" stroke="#ffe9bf" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-          <path d="M78 98l18-9 18 9 18-9 18 9 18-9 18 9 18-9 18 9 18-9 18 9 18-9 18 9 18-9 18 9 18-9 18 9" fill="none" stroke="#f4c53e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M120 92l10 3M190 92l10 3M260 92l10 3M330 92l10 3" stroke="#5d160f" stroke-width="2" stroke-linecap="round" opacity=".35"/>
-        </g>
-      </svg>
-    </template>
   </body>
 </html>

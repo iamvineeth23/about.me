@@ -17,11 +17,10 @@ const cancel = document.querySelector('#cancel');
 const resultPhoto = document.querySelector('#result-photo');
 const verdict = document.querySelector('#verdict');
 const retry = document.querySelector('#retry');
-const examples = document.querySelector('#examples');
 
 const outcomes = {
-  hotdog: { label: 'Hotdog', food: 'hotdog' },
-  'not-hotdog': { label: 'Not hotdog', food: 'pizza' },
+  hotdog: { label: 'Hotdog' },
+  'not-hotdog': { label: 'Not hotdog' },
 };
 
 const MIN_EVALUATING_MS = 1200;
@@ -64,44 +63,12 @@ function resetEvaluating() {
   cancel.textContent = 'Cancel';
 }
 
-function sampleArt(kind) {
-  if (kind === 'hotdog') {
-    const template = document.querySelector('#sample-hotdog');
-    return template ? template.content.firstElementChild.cloneNode(true) : null;
-  }
-
-  const source = document.querySelector(`.food-art--${kind} svg`);
-  if (!source) return null;
-
-  const svg = source.cloneNode(true);
-  const suffix = `sample-${kind}`;
-
-  for (const node of svg.querySelectorAll('[id]')) {
-    node.id = `${node.id}-${suffix}`;
-  }
-
-  for (const node of svg.querySelectorAll('*')) {
-    for (const attribute of [...node.attributes]) {
-      if (attribute.value.includes('url(#')) {
-        attribute.value = attribute.value.replace(
-          /url\(#([^)]+)\)/g,
-          (match, id) => `url(#${id}-${suffix})`,
-        );
-      }
-    }
-  }
-
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('focusable', 'false');
-  return svg;
-}
-
 function showResult(choice, image) {
   const outcome = outcomes[choice];
   result.dataset.verdict = choice;
   verdict.textContent = outcome.label;
   resultPhoto.className = 'photo';
-  resultPhoto.replaceChildren(image ?? sampleArt(outcome.food));
+  resultPhoto.replaceChildren(image);
 
   setScreen('result');
   verdict.focus({ preventScroll: true });
@@ -220,15 +187,3 @@ evaluatingRetry.addEventListener('click', () => {
   }
   runEvaluation(session);
 });
-
-for (const button of examples.querySelectorAll('[data-result]')) {
-  button.addEventListener('click', () => {
-    session++;
-    sourceImage = undefined;
-    releasePhoto();
-    evaluatingPhoto.replaceChildren();
-    resultPhoto.replaceChildren();
-    resetEvaluating();
-    showResult(button.dataset.result, null);
-  });
-}
