@@ -102,10 +102,25 @@ li + li { margin-top: .55rem; }
 .expertise + h3 { margin-top: 3rem; }
 .expertise span { border: 1px solid #9f9c94; border-radius: 99rem; padding: .55rem .8rem; }
 footer { border-top: 1px solid #cbc7bd; color: #666; padding-block: 2rem; }
-@media (max-width: 720px) { html:has(.placeholder-stage) { scroll-snap-type: y proximity; } .site-header, main, footer { padding-inline: 1.25rem; } .site-header { display: block; padding-block: 1.25rem; } nav { flex-wrap: wrap; gap: .55rem .8rem; margin-top: .8rem; font-size: .78rem; } .hero, .two-column, .role { grid-template-columns: 1fr; gap: 1.25rem; } .hero { min-height: auto; padding: 2rem 1.25rem 2.5rem; } h1 { font-size: clamp(2.25rem, 11vw, 4.5rem); } .eyebrow { white-space: normal; } .portrait { max-width: 360px; height: min(480px, 110vw); } .placeholder-stage { margin-inline: -1.25rem; } .placeholder-window { padding-inline: 1.25rem; } .panel-indicator { width: min(calc(100% - 3rem), 450px); height: 2.75rem; margin-bottom: -2.75rem; flex-wrap: nowrap; } .panel-indicator a { width: 2.75rem; } .section { padding: 2rem 0 3rem; } .two-column > h2 { transform: none; } .hero + .section { margin-top: 0; } }
+@media (max-width: 720px) { html:has(.placeholder-stage) { scroll-snap-type: y proximity; } .site-header, main, footer { padding-inline: 1.25rem; } .site-header { display: block; padding-block: 1.25rem; } nav { flex-wrap: wrap; gap: .55rem .8rem; margin-top: .8rem; font-size: .78rem; } .hero, .two-column, .role { grid-template-columns: 1fr; gap: 1.25rem; } .hero { min-height: auto; padding: 2rem 1.25rem 2.5rem; } h1 { font-size: clamp(2.25rem, 11vw, 4.5rem); } .eyebrow { white-space: normal; } .portrait { max-width: 360px; height: min(480px, 110vw); } .placeholder-stage { margin-inline: -1.25rem; } .placeholder-window { padding-inline: 1.25rem; } .panel-indicator a { width: 2.75rem; } .section { padding: 2rem 0 3rem; } .two-column > h2 { transform: none; } .hero + .section { margin-top: 0; } }
 @media (max-width: 720px) { .download-resume { position: static; grid-row: 1; justify-self: start; min-width: 0; } .resume-content { align-items: flex-start; flex-direction: column; } .resume-actions, .resume-content a { margin-left: 0; } }
 @media (max-width: 720px) { .project-cards { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .more-talks { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  /* Safari samples the opaque sticky element at the viewport edge. */
+  .panel-indicator {
+    --panel-top-padding: clamp(2rem, 7vh, 4rem);
+    top: 0;
+    width: 100%;
+    height: calc(var(--panel-top-padding) + 2.75rem);
+    margin-bottom: calc(-1 * (var(--panel-top-padding) + 2.75rem));
+    padding: var(--panel-top-padding) max(1.5rem, calc((100% - 450px) / 2)) 0;
+    background: #f5f3ef;
+    flex-wrap: nowrap;
+  }
+  .panel-indicator::before { content: none; }
+  .panel-indicator::after { top: calc(var(--panel-top-padding) + 1.375rem); }
+}
 
 .blogs-page { padding-block: clamp(1.5rem, 5vw, 3rem) 4rem; }
 .blog-preview { display: block; max-width: 750px; border: 1px solid #cbc7bd; border-radius: 1.5rem; }
