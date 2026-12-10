@@ -24,10 +24,48 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-of
 .panel-indicator::before { content: ""; position: absolute; top: calc(0px - clamp(2rem, 7vh, 4rem)); bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: #f5f3ef; }
 .panel-indicator::after { content: ""; position: absolute; top: 50%; left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid rgba(18, 18, 18, .12); pointer-events: none; }
 .panel-indicator a { position: relative; z-index: 1; display: grid; place-items: center; width: clamp(3rem, 5.5vw, 4rem); aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; background: #f5f3ef; }
-.panel-indicator a::before { content: ""; position: absolute; inset: -.35rem; border: 1px dashed currentColor; border-radius: 50%; }
 .panel-indicator a[aria-current] { background: #121212; color: #f5f3ef; }
-.panel-indicator a[aria-current]::before { border-color: #121212; }
 .panel-indicator svg { width: 40%; height: 40%; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.panel-indicator .panel-arc {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 134%;
+  height: 134%;
+  transform: translate(-50%, -50%);
+  stroke: #121212;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.panel-arc circle {
+  --arc-delay: 0s;
+  --arc-step: 120deg;
+  --arc-opacity: 1;
+  transform-origin: center;
+  transform: rotate(var(--arc-angle));
+  opacity: var(--arc-opacity);
+}
+.panel-arc circle:nth-child(2) {
+  --arc-delay: .2s;
+  --arc-step: -120deg;
+  --arc-opacity: .7;
+}
+.panel-arc circle:nth-child(3) {
+  --arc-delay: .4s;
+  --arc-opacity: .4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel-indicator a[aria-current] .panel-arc circle {
+    animation:
+      panel-arc-step 667ms cubic-bezier(.77, 0, .175, 1) var(--arc-delay),
+      panel-arc-glow 667ms ease-in-out var(--arc-delay);
+  }
+}
+@keyframes panel-arc-step {
+  to { transform: rotate(calc(var(--arc-angle) + var(--arc-step))); }
+}
+@keyframes panel-arc-glow {
+  50% { opacity: 1; }
+}
 .placeholder-panel { border: 1px solid rgba(18, 18, 18, .22); border-radius: 1.25rem; box-shadow: 0 .85rem 1.6rem rgba(18, 18, 18, .20), 0 3rem 5rem rgba(18, 18, 18, .16); height: var(--placeholder-card-size); width: min(100%, 500px); text-decoration: none; }
 .placeholder-window { align-items: flex-start; padding-top: clamp(8rem, 19vh, 12rem); }
 .placeholder-window .placeholder-panel { border: 0; box-shadow: none; height: auto; }
