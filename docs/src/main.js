@@ -86,17 +86,20 @@ if (!isResume) {
     indicator.append(link);
     return link;
   });
-  links[0].setAttribute('aria-current', 'step');
-  let activeIndex = 0;
+  let activeIndex = -1;
   const updateIndicator = () => {
-    indicator.hidden = windows[0].getBoundingClientRect().top > 0;
-    const index = windows.findIndex((panel) => {
-      const rect = panel.getBoundingClientRect();
-      return rect.top <= innerHeight / 2 && rect.bottom > innerHeight / 2;
-    });
-    if (index < 0 || index === activeIndex) return;
-    links[activeIndex].removeAttribute('aria-current');
-    links[index].setAttribute('aria-current', 'step');
+    const viewportMidpoint = innerHeight / 2;
+    let index = -1;
+    if (windows[0].getBoundingClientRect().top <= 0) {
+      index = windows.findIndex((panel) => {
+        const rect = panel.getBoundingClientRect();
+        return rect.top <= viewportMidpoint && rect.bottom > viewportMidpoint;
+      });
+      if (index < 0) return;
+    }
+    if (index === activeIndex) return;
+    links[activeIndex]?.removeAttribute('aria-current');
+    links[index]?.setAttribute('aria-current', 'step');
     activeIndex = index;
   };
   window.addEventListener('scroll', updateIndicator, { passive: true });

@@ -14,15 +14,14 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-of
 .download-resume { position: absolute; top: 1.5rem; right: 0; min-width: 15rem; padding: .8rem 1.5rem; border: 1px solid currentColor; border-radius: 999px; text-align: center; text-decoration: none; }
 .download-resume:hover, .download-resume:focus-visible { background: #121212; color: #f5f3ef; }
 .hero::after { background: linear-gradient(rgba(18, 18, 18, .27), transparent); border-top: 1px solid #cbc7bd; content: ""; height: 4.5rem; left: 50%; pointer-events: none; position: absolute; top: 100%; transform: translateX(-50%); width: 100vw; z-index: 1; }
-.scroll-cue { align-items: center; background: #f5f3ef; border: 1px solid rgba(18, 18, 18, .22); border-radius: 50%; bottom: -2rem; box-shadow: 0 .55rem .9rem rgba(18, 18, 18, .24), 0 1.2rem 2rem rgba(18, 18, 18, .14), inset 0 .08rem .12rem rgba(255, 255, 255, .9); display: flex; height: 4rem; justify-content: center; left: 50%; position: absolute; transform: translateX(-50%); transition: transform .2s ease, box-shadow .2s ease; width: 4rem; z-index: 2; }
+.scroll-cue { align-items: center; background: #f5f3ef; border: 1px solid rgba(18, 18, 18, .22); border-radius: 50%; bottom: -2rem; box-shadow: 0 .55rem .9rem rgba(18, 18, 18, .24), 0 1.2rem 2rem rgba(18, 18, 18, .14), inset 0 .08rem .12rem rgba(255, 255, 255, .9); display: flex; height: 4rem; justify-content: center; left: 50%; position: absolute; transform: translateX(-50%); transition: transform .2s ease, box-shadow .2s ease; width: 4rem; z-index: 4; }
 .scroll-cue::before { border-bottom: .24rem solid currentColor; border-right: .24rem solid currentColor; content: ""; height: .85rem; transform: translateY(-.18rem) rotate(45deg); width: .85rem; }
 .scroll-cue:hover, .scroll-cue:focus-visible { box-shadow: 0 .75rem 1.1rem rgba(18, 18, 18, .26), 0 1.4rem 2.2rem rgba(18, 18, 18, .16), inset 0 .08rem .12rem rgba(255, 255, 255, .9); transform: translateX(-50%) translateY(-.15rem); }
 .placeholder-stage { --placeholder-card-size: clamp(7.6rem, 14vw, 10rem); margin-inline: -2rem; }
 .placeholder-window { display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding-inline: 2rem; position: relative; scroll-snap-align: start; }
-.panel-indicator { position: sticky; top: clamp(2rem, 7vh, 4rem); width: min(calc(100% - 4rem), 450px); height: 4rem; margin: 0 auto -4rem; align-items: center; justify-content: space-between; gap: 0; z-index: 3; }
-.panel-indicator[hidden] { display: none; }
-.panel-indicator::before { content: ""; position: absolute; top: calc(0px - clamp(2rem, 7vh, 4rem)); bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: #f5f3ef; }
-.panel-indicator::after { content: ""; position: absolute; top: 50%; left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid rgba(18, 18, 18, .12); pointer-events: none; }
+.panel-indicator { --panel-top-padding: clamp(2.75rem, 7vh, 4rem); position: sticky; top: 0; width: min(calc(100% - 4rem), 450px); height: calc(var(--panel-top-padding) + 4rem); margin: 0 auto calc(-1 * (var(--panel-top-padding) + 4rem)); padding-top: var(--panel-top-padding); align-items: center; justify-content: space-between; gap: 0; z-index: 3; }
+.panel-indicator::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: #f5f3ef; pointer-events: none; }
+.panel-indicator::after { content: ""; position: absolute; top: calc(var(--panel-top-padding) + 2rem); left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid rgba(18, 18, 18, .12); pointer-events: none; }
 .panel-indicator a { position: relative; z-index: 1; display: grid; place-items: center; width: clamp(3rem, 5.5vw, 4rem); aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; background: #f5f3ef; }
 .panel-indicator a[aria-current] { background: #121212; color: #f5f3ef; }
 .panel-indicator svg { width: 40%; height: 40%; fill: none; stroke: currentColor; stroke-width: 1.5; }
@@ -147,8 +146,6 @@ footer { border-top: 1px solid #cbc7bd; color: #666; padding-block: 2rem; }
 @media (max-width: 720px) {
   /* Safari samples the opaque sticky element at the viewport edge. */
   .panel-indicator {
-    --panel-top-padding: clamp(2rem, 7vh, 4rem);
-    top: 0;
     width: 100%;
     height: calc(var(--panel-top-padding) + 2.75rem);
     margin-bottom: calc(-1 * (var(--panel-top-padding) + 2.75rem));

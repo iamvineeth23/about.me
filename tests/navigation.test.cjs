@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 let scrollY = 0;
+const firstPanelTop = 1000;
 const events = {};
 const element = () => ({
   children: [],
@@ -17,7 +18,10 @@ const panels = ['My Talks..', 'Blog', 'Projects', 'Resume', 'Contact'].map((labe
   id: panelIds[index],
   querySelector(selector) { return selector === 'span' ? { textContent: label } : { cloneNode: () => ({}) }; },
   insertAdjacentHTML() {},
-  getBoundingClientRect() { return { top: index * 1000 - scrollY, bottom: (index + 1) * 1000 - scrollY }; },
+  getBoundingClientRect() {
+    const top = firstPanelTop + index * 1000 - scrollY;
+    return { top, bottom: top + 1000 };
+  },
 }));
 const stage = { prepend(indicator) { this.indicator = indicator; } };
 const nav = { innerHTML: '' };
@@ -43,13 +47,23 @@ assert.match(css, /\.panel-indicator \{[^}]*position: sticky/);
 assert.match(css, /body \{[^}]*overflow-x: clip/);
 assert.deepEqual(links.map((link) => link.href), panelIds.map((id) => `#${id}`));
 assert.equal(links[1].attributes['aria-label'], 'Blog');
+assert.ok(!stage.indicator.hidden);
+scrollY = firstPanelTop - 300;
+events.scroll();
+assert.ok(!stage.indicator.hidden);
+assert.ok(links.every((link) => !link.attributes['aria-current']));
+scrollY = firstPanelTop;
+events.scroll();
 assert.equal(links[0].attributes['aria-current'], 'step');
 for (let index = 1; index < panels.length; index++) {
-  scrollY = index * 1000;
+  scrollY = firstPanelTop + index * 1000;
   events.scroll();
   assert.equal(links.filter((link) => link.attributes['aria-current'] === 'step').length, 1);
   assert.equal(links[index].attributes['aria-current'], 'step');
 }
+scrollY = firstPanelTop - 300;
+events.scroll();
+assert.ok(links.every((link) => !link.attributes['aria-current']));
 
 for (const pathname of ['/resume/', '/about.me/resume/index.html']) {
   vm.runInNewContext(fs.readFileSync('docs/src/main.js', 'utf8'), {
