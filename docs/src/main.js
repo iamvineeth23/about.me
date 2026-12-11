@@ -46,23 +46,57 @@ if (!isResume) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2 2 2 0 0 1 2-2h6v13h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4zM12 7v13" /></svg>
         <span id="blog-title">Blog</span>
       </div>
-      <div class="talk-cards">
+      <div class="project-cards blog-cards">
         <h3>Recent articles</h3>
-        <a href="./blogs/chess/1/">
+        <a class="project-card" href="./blogs/chess/1/">
           <img src="./support/banner2.png" width="2052" height="766" loading="lazy" alt="" />
-          <div><strong>Chess with Jev</strong><br /><span>Initial analysis and impressions</span></div>
+          <strong>Chess with Jev</strong>
+          <span>Initial analysis and impressions</span>
         </a>
-        <a href="./blogs/seefood/">
+        <a class="project-card" href="./blogs/seefood/">
           <img src="./support/siliconvalley.webp" width="1620" height="1080" loading="lazy" alt="" />
-          <div><strong>SeeFood</strong><br /><span>Building SeeFood</span></div>
+          <strong>SeeFood</strong>
+          <span>Building SeeFood</span>
         </a>
       </div>
     </section>`);
   app.querySelector('#panel-2').insertAdjacentHTML('beforeend', `
-    <div class="project-cards">
-      <article class="project-card"><div class="project-tags"><span>AI</span><span>Open source</span><span>Visualization</span></div><h3>AimViewer</h3><p>Visualizing LLM architecture, weights, activations and runtime flow to make models easier to inspect and understand.</p><span class="project-action">Private repo for now. Contact for access.</span></article>
+    <div class="project-scroll-controls">
+      <button class="project-previous" type="button" aria-label="Previous project" aria-controls="project-cards" disabled></button>
+      <button class="project-next" type="button" aria-label="Next project" aria-controls="project-cards"></button>
+    </div>
+    <div id="project-cards" class="project-cards" role="group" aria-label="Project cards" tabindex="0">
       <article class="project-card"><div class="project-tags"><span>Chess</span><span>AI</span><span>Experimental</span></div><h3>ChessWithJev</h3><p>Experimental implementation of playing Chess with Jev</p><div class="project-action project-links"><a href="https://github.com/iamvineeth23/ChessWithJev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.4-1.1.7-1.3-2.3-.3-4.7-1.1-4.7-5A3.9 3.9 0 0 1 6.7 8c-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8a3.9 3.9 0 0 1 1.1 2.7c0 3.9-2.4 4.7-4.7 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" /></svg>GitHub</a><a href="./chess/">Read blog</a></div></article>
+      <article class="project-card">
+        <div class="project-tags"><span>macOS</span><span>Open source</span></div>
+        <h3>TapInstead</h3>
+        <p>A menu bar utility that adds tap-to-click and drag lock to the Apple Magic Mouse.</p>
+        <div class="project-action project-links">
+          <a href="https://github.com/iamvineeth23/TapInstead" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="project-card"><div class="project-tags"><span>AI</span><span>Open source</span><span>Visualization</span></div><h3>AimViewer</h3><p>Visualizing LLM architecture, weights, activations and runtime flow to make models easier to inspect and understand.</p><span class="project-action">Private repo for now. Contact for access.</span></article>
     </div>`);
+  const projectNext = app.querySelector('.project-next');
+  const projectPrevious = app.querySelector('.project-previous');
+  const projectCards = app.querySelector('#project-cards');
+  const updateProjectControls = () => {
+    const { scrollLeft, scrollWidth, clientWidth } = projectCards;
+    // Include the row's 2px inset and allow for fractional scroll positions.
+    const edgeTolerance = 3;
+    projectPrevious.disabled = scrollLeft <= edgeTolerance;
+    projectNext.disabled = scrollWidth - clientWidth - scrollLeft <= edgeTolerance;
+  };
+  const scrollProjects = (direction) => {
+    const [first, second] = projectCards.children;
+    projectCards.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
+  };
+  projectPrevious.addEventListener('click', () => scrollProjects(-1));
+  projectNext.addEventListener('click', () => scrollProjects(1));
+  projectCards.addEventListener('scroll', updateProjectControls, { passive: true });
+  window.addEventListener('resize', updateProjectControls);
+  updateProjectControls();
+
   app.querySelector('nav').innerHTML = '<a href="#panel-1">Talks</a><a href="#blog">Blog</a><a href="#panel-2">Projects</a><a href="#panel-3">Resume</a><a href="#panel-4">Contact</a>';
   const windows = [...app.querySelectorAll('.placeholder-window')];
   const indicator = document.createElement('nav');

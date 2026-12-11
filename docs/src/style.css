@@ -75,13 +75,28 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-of
 .talk-cards a:hover, .talk-cards a:focus-visible { border-color: currentColor; }
 .talk-cards span { line-height: 1.5; }
 .talk-cards svg { fill: currentColor; height: 2rem; position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%); width: 2rem; }
-#blog .talk-cards a { grid-template-columns: clamp(4rem, 18vw, 8rem) minmax(0, 1fr); align-items: center; padding: 1rem; }
-#blog .talk-cards img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .5rem; }
 .more-talks { align-items: center; border: 1px solid #cbc7bd; border-radius: 1rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr) 12rem; padding: 1.5rem; }
 .more-talks ul { margin-top: 1rem; }
 .more-talks small { color: #666; }
 .project-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: clamp(3rem, 10vh, 6rem) 0 4rem clamp(1.25rem, 3vw, 2.5rem); }
+#panel-2 .project-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc(50% - 2.75rem); margin-top: .75rem; overflow-x: auto; padding: 2px 2px .75rem; scroll-padding-inline: 2px; scroll-snap-type: x proximity; }
+.project-scroll-controls { display: flex; justify-content: space-between; margin: calc(clamp(3rem, 10vh, 6rem) - 3rem) 0 0 clamp(1.25rem, 3vw, 2.5rem); padding-inline: 2px; }
+.project-scroll-controls button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.project-scroll-controls button::before { content: ""; width: .5rem; height: .5rem; border-top: 2px solid currentColor; border-right: 2px solid currentColor; box-sizing: border-box; }
+.project-next::before { transform: translateX(-1px) rotate(45deg); }
+.project-previous::before { transform: translateX(1px) rotate(-135deg); }
+.project-scroll-controls button:enabled:is(:hover, :focus-visible) { background: #121212; color: #f5f3ef; }
+.project-scroll-controls button:disabled { border-color: #cbc7bd; cursor: default; }
+.project-scroll-controls button:disabled::before { opacity: .35; }
+#panel-2 .project-card { scroll-snap-align: start; }
 .project-card { border: 1px solid #cbc7bd; border-radius: 1.5rem; display: flex; flex-direction: column; min-width: 0; padding: clamp(1.5rem, 3vw, 2.5rem); }
+.blog-cards { max-width: 45rem; }
+.blog-cards > h3 { grid-column: 1 / -1; }
+.blog-cards a { gap: .5rem; min-height: 17rem; text-decoration: none; }
+.blog-cards a:hover, .blog-cards a:focus-visible { border-color: currentColor; }
+.blog-cards img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .5rem; margin-bottom: .5rem; }
+.blog-cards strong { font-size: clamp(1.5rem, 3vw, 2rem); }
+.blog-cards span { color: #666; }
 .project-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 3rem; }
 .project-tags span { border: 1px solid #cbc7bd; border-radius: 99rem; padding: .4rem .8rem; }
 .project-card h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1rem; }
@@ -141,7 +156,7 @@ li + li { margin-top: .55rem; }
 footer { border-top: 1px solid #cbc7bd; color: #666; padding-block: 2rem; }
 @media (max-width: 720px) { html:has(.placeholder-stage) { scroll-snap-type: y proximity; } .site-header, main, footer { padding-inline: 1.25rem; } .site-header { display: block; padding-block: 1.25rem; } nav { flex-wrap: wrap; gap: .55rem .8rem; margin-top: .8rem; font-size: .78rem; } .hero, .two-column, .role { grid-template-columns: 1fr; gap: 1.25rem; } .hero { min-height: auto; padding: 2rem 1.25rem 2.5rem; } h1 { font-size: clamp(2.25rem, 11vw, 4.5rem); } .eyebrow { white-space: normal; } .portrait { max-width: 360px; height: min(480px, 110vw); } .placeholder-stage { margin-inline: -1.25rem; } .placeholder-window { padding-inline: 1.25rem; } .panel-indicator a { width: 2.75rem; } .section { padding: 2rem 0 3rem; } .two-column > h2 { transform: none; } .hero + .section { margin-top: 0; } }
 @media (max-width: 720px) { .download-resume { position: static; grid-row: 1; justify-self: start; min-width: 0; } .resume-content { align-items: flex-start; flex-direction: column; } .resume-actions, .resume-content a { margin-left: 0; } }
-@media (max-width: 720px) { .project-cards { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .project-cards { grid-template-columns: 1fr; } #panel-2 .project-cards { grid-auto-columns: calc(100% - 3.5rem); } }
 @media (max-width: 720px) { .more-talks { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
   /* Safari samples the opaque sticky element at the viewport edge. */
