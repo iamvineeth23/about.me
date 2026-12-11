@@ -19,6 +19,7 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-of
 .scroll-cue:hover, .scroll-cue:focus-visible { box-shadow: 0 .75rem 1.1rem rgba(18, 18, 18, .26), 0 1.4rem 2.2rem rgba(18, 18, 18, .16), inset 0 .08rem .12rem rgba(255, 255, 255, .9); transform: translateX(-50%) translateY(-.15rem); }
 .placeholder-stage { --placeholder-card-size: clamp(7.6rem, 14vw, 10rem); margin-inline: -2rem; }
 .placeholder-window { display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding-inline: 2rem; position: relative; scroll-snap-align: start; }
+.legacy-panel-anchor { position: absolute; inset: 0 auto auto 0; }
 .panel-indicator { --panel-top-padding: clamp(2.75rem, 7vh, 4rem); position: sticky; top: 0; width: min(calc(100% - 4rem), 450px); height: calc(var(--panel-top-padding) + 4rem); margin: 0 auto calc(-1 * (var(--panel-top-padding) + 4rem)); padding-top: var(--panel-top-padding); align-items: center; justify-content: space-between; gap: 0; z-index: 3; }
 .panel-indicator::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: #f5f3ef; pointer-events: none; }
 .panel-indicator::after { content: ""; position: absolute; top: calc(var(--panel-top-padding) + 2rem); left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid rgba(18, 18, 18, .12); pointer-events: none; }
@@ -79,7 +80,7 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-of
 .more-talks ul { margin-top: 1rem; }
 .more-talks small { color: #666; }
 .project-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: clamp(3rem, 10vh, 6rem) 0 4rem clamp(1.25rem, 3vw, 2.5rem); }
-#panel-2 .project-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc(50% - 2.75rem); margin-top: .75rem; overflow-x: auto; padding: 2px 2px .75rem; scroll-padding-inline: 2px; scroll-snap-type: x proximity; }
+#projects .project-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc(50% - 2.75rem); margin-top: .75rem; overflow-x: auto; padding: 2px 2px .75rem; scroll-padding-inline: 2px; scroll-snap-type: x proximity; }
 .project-scroll-controls { display: flex; justify-content: space-between; margin: calc(clamp(3rem, 10vh, 6rem) - 3rem) 0 0 clamp(1.25rem, 3vw, 2.5rem); padding-inline: 2px; }
 .project-scroll-controls button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
 .project-scroll-controls button::before { content: ""; width: .5rem; height: .5rem; border-top: 2px solid currentColor; border-right: 2px solid currentColor; box-sizing: border-box; }
@@ -88,7 +89,7 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-of
 .project-scroll-controls button:enabled:is(:hover, :focus-visible) { background: #121212; color: #f5f3ef; }
 .project-scroll-controls button:disabled { border-color: #cbc7bd; cursor: default; }
 .project-scroll-controls button:disabled::before { opacity: .35; }
-#panel-2 .project-card { scroll-snap-align: start; }
+#projects .project-card { scroll-snap-align: start; }
 .project-card { border: 1px solid #cbc7bd; border-radius: 1.5rem; display: flex; flex-direction: column; min-width: 0; padding: clamp(1.5rem, 3vw, 2.5rem); }
 .blog-cards { max-width: 45rem; }
 .blog-cards > h3 { grid-column: 1 / -1; }
@@ -156,7 +157,7 @@ li + li { margin-top: .55rem; }
 footer { border-top: 1px solid #cbc7bd; color: #666; padding-block: 2rem; }
 @media (max-width: 720px) { html:has(.placeholder-stage) { scroll-snap-type: y proximity; } .site-header, main, footer { padding-inline: 1.25rem; } .site-header { display: block; padding-block: 1.25rem; } nav { flex-wrap: wrap; gap: .55rem .8rem; margin-top: .8rem; font-size: .78rem; } .hero, .two-column, .role { grid-template-columns: 1fr; gap: 1.25rem; } .hero { min-height: auto; padding: 2rem 1.25rem 2.5rem; } h1 { font-size: clamp(2.25rem, 11vw, 4.5rem); } .eyebrow { white-space: normal; } .portrait { max-width: 360px; height: min(480px, 110vw); } .placeholder-stage { margin-inline: -1.25rem; } .placeholder-window { padding-inline: 1.25rem; } .panel-indicator a { width: 2.75rem; } .section { padding: 2rem 0 3rem; } .two-column > h2 { transform: none; } .hero + .section { margin-top: 0; } }
 @media (max-width: 720px) { .download-resume { position: static; grid-row: 1; justify-self: start; min-width: 0; } .resume-content { align-items: flex-start; flex-direction: column; } .resume-actions, .resume-content a { margin-left: 0; } }
-@media (max-width: 720px) { .project-cards { grid-template-columns: 1fr; } #panel-2 .project-cards { grid-auto-columns: calc(100% - 3.5rem); } }
+@media (max-width: 720px) { .project-cards { grid-template-columns: 1fr; } #projects .project-cards { grid-auto-columns: calc(100% - 3.5rem); } }
 @media (max-width: 720px) { .more-talks { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
   /* Safari samples the opaque sticky element at the viewport edge. */

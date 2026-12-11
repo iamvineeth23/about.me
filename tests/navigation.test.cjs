@@ -13,7 +13,11 @@ const element = () => ({
   setAttribute(name, value) { this.attributes[name] = value; },
   removeAttribute(name) { delete this.attributes[name]; },
 });
-const panelIds = ['panel-1', 'blog', 'panel-2', 'panel-3', 'panel-4'];
+const panelIds = ['talks', 'blog', 'projects', 'resume', 'contact'];
+const homepageSource = fs.readFileSync('docs/src/main.js', 'utf8');
+for (const [index, section] of ['talks', 'projects', 'resume', 'contact'].entries()) {
+  assert.ok(homepageSource.includes(`<section id="${section}" class="placeholder-window"><div id="panel-${index + 1}" class="legacy-panel-anchor"`));
+}
 const panels = ['My Talks..', 'Blog', 'Projects', 'Resume', 'Contact'].map((label, index) => ({
   id: panelIds[index],
   querySelector(selector) { return selector === 'span' ? { textContent: label } : { cloneNode: () => ({}) }; },
@@ -51,12 +55,12 @@ const app = {
   querySelectorAll(selector) { return selector === '.placeholder-window' ? panels : []; },
 };
 const document = { querySelector: () => app, createElement: element };
-vm.runInNewContext(fs.readFileSync('docs/src/main.js', 'utf8'), {
+vm.runInNewContext(homepageSource, {
   document, location: { pathname: '/index.html' },
   window: { addEventListener: (event, callback) => { events[event] = callback; } },
   innerHeight: 1000,
 });
-assert.match(nav.innerHTML, /Talks<\/a><a href="#blog">Blog<\/a><a href="#panel-2">Projects<\/a>/);
+assert.deepEqual([...nav.innerHTML.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]), panelIds);
 const links = stage.indicator.children;
 assert.equal(projectNext.disabled, false);
 assert.equal(projectPrevious.disabled, true);
